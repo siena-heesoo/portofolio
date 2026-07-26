@@ -1,0 +1,45 @@
+---
+// Replace with your real bio and skills.
+const skills = ['JavaScript', 'TypeScript', 'React', 'Node.js', 'Python', 'SQL'];
+---
+
+<section id="about">
+	<h2>About</h2>
+	<p class="bio">
+		Write a couple of sentences about who you are, what you're studying or working on, and
+		what kind of problems you like to solve. Keep it short and specific — this is not a full
+		autobiography.
+	</p>
+	<ul class="skills">
+		{skills.map((skill) => <li>{skill}</li>)}
+	</ul>
+</section>
+
+<style>
+	h2 {
+		font-size: 1.75rem;
+		margin-bottom: 1.5rem;
+	}
+
+	.bio {
+		color: var(--muted);
+		max-width: 42rem;
+		margin-bottom: 1.5rem;
+	}
+
+	.skills {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.skills li {
+		font-size: 0.85rem;
+		border: 1px solid var(--border);
+		border-radius: 999px;
+		padding: 0.3rem 0.8rem;
+	}
+</style>
