@@ -1,0 +1,100 @@
+---
+// Placeholder pieces — replace with real video/photo work.
+const pieces = [
+	{
+		title: 'Untitled Piece One',
+		medium: 'Interactive Installation',
+		description: 'One-line description of this piece — what it explores and how.',
+		href: '#',
+	},
+	{
+		title: 'Untitled Piece Two',
+		medium: 'Short Film',
+		description: 'One-line description of this piece — what it explores and how.',
+		href: '#',
+	},
+	{
+		title: 'Untitled Piece Three',
+		medium: 'Theatre',
+		description: 'One-line description of this piece — what it explores and how.',
+		href: '#',
+	},
+];
+---
+
+<section id="work">
+	<h2>Work</h2>
+	<div class="grid">
+		{pieces.map((piece) => (
+			<article class="card">
+				<a class="thumb" href={piece.href}>
+					<span>Video / Photo</span>
+				</a>
+				<p class="medium">{piece.medium}</p>
+				<h3>{piece.title}</h3>
+				<p class="description">{piece.description}</p>
+				<a class="view" href={piece.href}>View →</a>
+			</article>
+		))}
+	</div>
+</section>
+
+<style>
+	h2 {
+		font-size: 1.75rem;
+		margin-bottom: 2rem;
+	}
+
+	.grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+		gap: 1.5rem;
+	}
+
+	.card {
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+	}
+
+	.thumb {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		aspect-ratio: 16 / 10;
+		background: var(--card-bg);
+		border: 1px solid var(--border);
+		border-radius: var(--radius);
+		color: var(--muted);
+		font-size: 0.85rem;
+		text-decoration: none;
+	}
+
+	.medium {
+		color: var(--accent);
+		font-size: 0.8rem;
+		font-weight: 600;
+		text-transform: uppercase;
+		letter-spacing: 0.03em;
+	}
+
+	h3 {
+		font-size: 1.1rem;
+	}
+
+	.description {
+		color: var(--muted);
+		font-size: 0.95rem;
+	}
+
+	.view {
+		color: var(--accent);
+		font-size: 0.9rem;
+		font-weight: 500;
+		text-decoration: none;
+	}
+
+	.view:hover {
+		text-decoration: underline;
+	}
+</style>

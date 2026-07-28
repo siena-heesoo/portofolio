@@ -1,17 +1,26 @@
 ---
-// Replace with your real bio and skills.
-const skills = ['JavaScript', 'TypeScript', 'React', 'Node.js', 'Python', 'SQL'];
+const practices = [
+	'Psychology',
+	'Sensory Science',
+	'Human-Centered Design',
+	'Theatre',
+	'Visual Art',
+	'Interactive Media',
+	'TouchDesigner',
+];
 ---
 
 <section id="about">
 	<h2>About</h2>
 	<p class="bio">
-		Write a couple of sentences about who you are, what you're studying or working on, and
-		what kind of problems you like to solve. Keep it short and specific — this is not a full
-		autobiography.
+		I'm doing my Master's at NYU Gallatin, in an individualized study focused on psychology,
+		sensory science, and human-centered design. My work moves across theatre, visual art, and
+		interactive media — all in service of one question: how do we design spaces and experiences
+		that feel calm, immersive, and in respect of how we actually sense and feel? Long-term, I'm
+		working toward designing physical human spaces.
 	</p>
-	<ul class="skills">
-		{skills.map((skill) => <li>{skill}</li>)}
+	<ul class="practices">
+		{practices.map((practice) => <li>{practice}</li>)}
 	</ul>
 </section>
 
@@ -27,7 +36,7 @@ const skills = ['JavaScript', 'TypeScript', 'React', 'Node.js', 'Python', 'SQL']
 		margin-bottom: 1.5rem;
 	}
 
-	.skills {
+	.practices {
 		display: flex;
 		flex-wrap: wrap;
 		gap: 0.5rem;
@@ -36,7 +45,7 @@ const skills = ['JavaScript', 'TypeScript', 'React', 'Node.js', 'Python', 'SQL']
 		padding: 0;
 	}
 
-	.skills li {
+	.practices li {
 		font-size: 0.85rem;
 		border: 1px solid var(--border);
 		border-radius: 999px;

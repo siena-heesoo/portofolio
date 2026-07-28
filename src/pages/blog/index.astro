@@ -1,0 +1,70 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import Nav from '../../components/Nav.astro';
+
+const posts = (await getCollection('blog')).sort(
+	(a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+---
+
+<Layout title="Blog — Siena-heesoo" description="Writing from Siena-heesoo.">
+	<Nav />
+	<section>
+		<h1>Blog</h1>
+		<ul class="posts">
+			{posts.map((post) => (
+				<li>
+					<a href={`/blog/${post.id}`}>
+						<h2>{post.data.title}</h2>
+						<p class="date">
+							{post.data.date.toLocaleDateString('en-US', {
+								year: 'numeric',
+								month: 'long',
+								day: 'numeric',
+							})}
+						</p>
+						<p class="description">{post.data.description}</p>
+					</a>
+				</li>
+			))}
+		</ul>
+	</section>
+</Layout>
+
+<style>
+	h1 {
+		font-size: 1.75rem;
+		margin-bottom: 2rem;
+	}
+
+	.posts {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 2rem;
+	}
+
+	.posts a {
+		text-decoration: none;
+		color: inherit;
+		display: block;
+	}
+
+	.posts h2 {
+		font-size: 1.25rem;
+		margin-bottom: 0.25rem;
+	}
+
+	.date {
+		color: var(--muted);
+		font-size: 0.85rem;
+		margin-bottom: 0.5rem;
+	}
+
+	.description {
+		color: var(--muted);
+	}
+</style>

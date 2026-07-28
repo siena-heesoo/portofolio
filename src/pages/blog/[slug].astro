@@ -1,0 +1,57 @@
+---
+import { getCollection, render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import Nav from '../../components/Nav.astro';
+
+export async function getStaticPaths() {
+	const posts = await getCollection('blog');
+	return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<Layout title={`${post.data.title} — Siena-heesoo`} description={post.data.description}>
+	<Nav />
+	<article class="container">
+		<h1>{post.data.title}</h1>
+		<p class="date">
+			{post.data.date.toLocaleDateString('en-US', {
+				year: 'numeric',
+				month: 'long',
+				day: 'numeric',
+			})}
+		</p>
+		<div class="content">
+			<Content />
+		</div>
+	</article>
+</Layout>
+
+<style>
+	article {
+		padding-top: 3rem;
+		padding-bottom: 4rem;
+	}
+
+	h1 {
+		font-size: 2rem;
+		margin-bottom: 0.5rem;
+	}
+
+	.date {
+		color: var(--muted);
+		font-size: 0.9rem;
+		margin-bottom: 2rem;
+	}
+
+	.content {
+		color: var(--fg);
+		line-height: 1.7;
+	}
+
+	.content :global(p) {
+		margin-bottom: 1.25rem;
+	}
+</style>
